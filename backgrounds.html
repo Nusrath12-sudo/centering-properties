@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Background Properties Project</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+
+  /* 1. BACKGROUND-COLOR + BACKGROUND-IMAGE + POSITION + SIZE + REPEAT + ATTACHMENT */
+  .hero {
+    height: 100vh;
+    color: white;
+    text-align: center;
+    padding-top: 200px;
+
+    background-color: #000; /* if image fails, black will show */
+    background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; /* cover full screen */
+    background-attachment: fixed; /* image stays fixed on scroll */
+  }
+  .hero h1 { font-size: 60px; }
+
+  /* 2. LINEAR-GRADIENT */
+  .linear {
+    height: 250px;
+    padding: 40px;
+    color: white;
+    background-image: linear-gradient(to right, red, orange, yellow, green);
+  }
+
+  /* 3. RADIAL-GRADIENT */
+  .radial {
+    height: 250px;
+    padding: 40px;
+    color: white;
+    background-image: radial-gradient(circle, purple, pink, white);
+  }
+
+  /* 4. CONIC-GRADIENT */
+  .conic {
+    height: 250px;
+    padding: 40px;
+    background-image: conic-gradient(red, yellow, green, blue, red);
+  }
+
+  /* 5. GRADIENT + IMAGE TOGETHER (Multiple Backgrounds) */
+  .gradient-over-image {
+    height: 300px;
+    padding: 60px;
+    color: white;
+    /* First is top layer, second is bottom layer */
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* 6. BACKGROUND-ORIGIN - Where background starts */
+  .origin-box {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #eee;
+  }
+  .box {
+    width: 30%;
+    padding: 25px;
+    border: 10px dashed black;
+    color: white;
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600');
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .border-box { background-origin: border-box; } /* starts from border */
+  .padding-box { background-origin: padding-box; } /* starts from padding */
+  .content-box { background-origin: content-box; } /* starts from content only */
+
+  /* 7. BACKGROUND-CLIP - Where background is cut */
+  .clip-text {
+    font-size: 70px;
+    font-weight: bold;
+    text-align: center;
+    background-image: linear-gradient(to right, red, blue);
+    background-clip: text; /* background only inside text */
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* 8. OPACITY vs RGBA */
+  .opacity-section {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+  }
+  .opacity-box {
+    width: 50%;
+    padding: 40px;
+    background-color: blue;
+    color: white;
+    opacity: 0.5; /* full box + text becomes transparent */
+  }
+  .rgba-box {
+    width: 50%;
+    padding: 40px;
+    background-color: rgba(0, 0, 255, 0.5); /* only background transparent, text is clear */
+    color: white;
+  }
+
+  /* 9. BACKGROUND-REPEAT + SIZE CONTAIN */
+  .repeat-box {
+    height: 250px;
+    background-color: lightyellow;
+    background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=200');
+    background-repeat: repeat-x; /* repeat only horizontal */
+    background-size: contain; /* full image visible */
+  }
+
+  /* 10. BACKGROUND-BLEND-MODE */
+  .blend {
+    height: 300px;
+    padding: 60px;
+    color: white;
+    background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200');
+    background-color: red;
+    background-blend-mode: multiply; /* mix color + image */
+    background-size: cover;
+  }
+
+  /* 11. BACKGROUND SHORTHAND - All in one line */
+  .shorthand {
+    height: 200px;
+    padding: 40px;
+    color: white;
+    /* color | image | repeat | position / size */
+    background: green url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200') no-repeat center / cover;
+  }
+
+  footer { background: black; color: white; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Explore Nature</h1>
+    <p>background-image + cover + fixed + position</p>
+  </div>
+
+  <div class="linear"><h2>1. Linear Gradient</h2><p>to right, red to green</p></div>
+  <div class="radial"><h2>2. Radial Gradient</h2><p>circle from center</p></div>
+  <div class="conic"><h2>3. Conic Gradient</h2><p>around a circle</p></div>
+
+  <div class="gradient-over-image"><h2>4. Gradient Over Image</h2><p>Multiple Backgrounds - dark layer on top of photo</p></div>
+
+  <h2 style="padding:20px;">5. Background-Origin</h2>
+  <div class="origin-box">
+    <div class="box border-box">border-box<br>Image starts from Border</div>
+    <div class="box padding-box">padding-box<br>Image starts from Padding</div>
+    <div class="box content-box">content-box<br>Image starts from Content</div>
+  </div>
+
+  <h2 class="clip-text">6. Background Clip Text</h2>
+
+  <h2 style="padding:20px;">7. Opacity vs RGBA</h2>
+  <div class="opacity-section">
+    <div class="opacity-box">OPACITY: 0.5<br>Text also faded</div>
+    <div class="rgba-box">RGBA: 0.5<br>Only background faded, text clear</div>
+  </div>
+
+  <div class="repeat-box"><h2 style="padding:20px;">8. Repeat-X + Contain</h2></div>
+  <div class="blend"><h2>9. Blend Mode: Multiply</h2></div>
+  <div class="shorthand"><h2>10. Shorthand Background</h2></div>
+
+  <footer>All Background Properties Covered</footer>
+
+</body>
+</html>
