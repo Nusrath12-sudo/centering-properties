@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffe Shop with all centering Properties...</title>
+  <style>
+    *{margin: 0;padding: 0;box-sizing: border-box;font-family: sans-serif;}
+    body{background: #fff8f0;color: #3e2723;}
+    .hero{height: 380px;background: #3e2723; color: white;display: flex;flex-direction:column;justify-content: center;align-items: center;text-align: center;}
+    .hero h1{font-size: 45px;}
+    .hero p{margin: 10px 0 20px; opacity: 0.8;}
+    .btn{background: #ff7043; color: white;padding: 12px 25px;border-radius: 30px;border: none;font-size: 16px;}
+    .offer{position: relative;height: 180px;background: #FFCCBC;}
+    .badge{position: absolute;top: 50%;left: 50%;transform: translate(-50%,-50%);background: white;padding: 20px 30px;border-radius: 15px;text-align: center;box-shadow: 0 5px 20px rgba(0,0,0,0.15);}
+    .menu-title{width: 250px;margin: 30px auto;text-align: center;}
+    .menu-title h2{border-bottom: 3px solid #ff7043;padding-bottom:5px;}
+    .menu{text-align: center;padding: 10px;}
+    .card{display: inline-block;width: 160px;background: white;padding: 15px;margin: 10px;border-radius: 15px;box-shadow: 0 3px 10px rgba(0,0,0,0.1);}
+    .card img{width: 100%;border-radius: 15px;}
+    .big-img{position: relative;height: 200px;background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800') center/cover;}
+    .big-img .label{position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;width: 220px;height: 50px;background: rgba(255,255,255,0.9); text-align: center;line-height: 50px;border-radius: 30px;font-weight: bold;}
+    .price-sec{position: relative;height: 150px;background: #ffe0b2;}
+    .price-tag{position: absolute;width: 200px;height: 50px;line-height: 50px;top: calc(50% - 25px);left: calc(50% - 110px);background: #3e2723;color: white;text-align: center;border-radius: 10px;white-space: nowrap;}
+    .marque{height: 50px;background: #3e2723;color: white;text-align: center;line-height: 50px;}
+    .review{height: 140px; display: flex;justify-content:center;align-items: center;text-align: center;padding: 20px;font-style: italic;}
+    .feature{display: flex;justify-content: center;align-items: center;grid-area: 10px;padding: 20px;font-size: 20px;}
+    .quote{height: 150px;text-align: center;background: #EFEBE9;}
+    .quote::before{content: '';display: inline-block;vertical-align: middle;height: 100%;}
+    .quote span{display: inline-block;vertical-align: middle;font-size: 20px;font-weight: bold;max-width: 80%;}
+    .visit{height: 160px;background: #ff7043;color:white;display: grid;place-items: center;text-align: center;}
+    .gallery{text-align: center;line-height: 150px;height: 150px;}
+    .gallery img{vertical-align: middle;width: 80px;height: 80px;border-radius: 50%;margin: 5px;object-fit: cover;}
+    .footer-btn-sec{position: relative;height: 130px;}
+    .footer-btn{position: absolute;width: 200px;height: 50px;top: 50%;left: 50%;margin-top: -25px;margin-left: -100px;background: #3e2723;color: white;border: none;border-radius: 30px;}
+    .address{display: flex;align-items: center;justify-content: center;padding: 20px;text-align: center;background: #D7CCC8}
+    .table-footer{display: table;width: 100%;height: 80px;background: #3e2723;color: white;}
+    .table-cell{display: table-cell;vertical-align: middle;text-align: center;}
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Nandyal coffee Shop with all centering Properties</h1>
+    <p>From Nandyal</p>
+    <button class="btn">Order now</button>
+  </div>
+  <div class="offer"><div class="badge"><h3>3.2 Transform</h3><p>50% OFF Today Only!</p></div></div>
+  <div class="menu-title"><h1>Our Menu</h1></div>
+  <div class="menu">
+    <div class="card"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300"><h3>Cappuccino</h3><p>$2</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1673846685646-675aca3b2d11?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"><h3>Black Coffee</h3><p>$1</p></div>
+    <div class="card"><img src="https://media.istockphoto.com/id/1324007808/photo/dalgona-coffee-with-coffee-beans-on-table.webp?a=1&b=1&s=612x612&w=0&k=20&c=IJaDxwL_asxTI6jX1ldUpWjmYOfnJcuMgaUxfPYpWXI="><h3>Cold Coffee</h3><p>$3</p></div>
+  </div>
+  <div class="big-img"><div class="label">Best Coffee in Nandyal</div></div>
+  <div class="price-sec"><div class="price-tag">Today's Special - $1 Only</div></div>
+  <div class="marque"> Free Delivary In Nandyal -> Fresh Buns Every day</div>
+  <div class="review">Best coffee I ever had before in Nandyal! must try Cappuccino <br>- Happy Customer</div>
+  <div class="feature"><span style="font-size: 35px;">😊</span><span>4.9 Rating | 200+ Happy Customers</span></div>
+  <div class="quote"><span>coffee is a hug in in a mug</span></div>
+  <div class="visit"><div><h2>Visit Us </h2><p>Nandyal, Andhra Pradesh</p></div></div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1594244818045-afcda0717127?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+    <img src="https://plus.unsplash.com/premium_photo-1668614680117-6629db4006e6?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+    <img src="https://images.unsplash.com/photo-1652283824336-dfcee94dd02b?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+    <span>Our Cafe Photos</span>
+  </div>
+  <div class="footer-btn-sec"><button class="footer-btn">Book A Table </button></div>
+  <div class="address">Nandyal coffee house <br>Main road, Nandyal <br>Open: 8am to 9pm <br>Phone:#XXXXXXXXX</div>
+  <div class="table-footer"><div class="table-cell">Made with love in Nandyal | All centering Methods Used </div></div>
+</body>
+</html>
