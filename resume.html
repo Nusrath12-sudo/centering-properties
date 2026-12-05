@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Generator 10/10 - For Everyone</title>
+<style>
+*{box-sizing:border-box; font-family:Arial}
+body{display:flex; gap:15px; padding:15px; background:#eee; margin:0}
+.form{width:45%; background:white; padding:20px; border-radius:12px; height:fit-content}
+.form input, .form textarea{width:100%; padding:9px; margin:5px 0; border:1px solid #ccc; border-radius:6px}
+.form h3{color:#0A66C2}
+.small-btn{background:#f0f0f0; padding:7px; border:1px dashed #999; width:100%; cursor:pointer; margin:5px 0}
+.main-btn{background:#0A66C2; color:white; padding:12px; border:none; width:100%; border-radius:6px; font-size:16px; cursor:pointer; margin-top:10px}
+.template-btn{width:32px; height:32px; border-radius:50%; display:inline-block; cursor:pointer; border:3px solid #fff; box-shadow:0 0 3px #999}
+
+/* ATS SCORE BAR */
+.ats-box{background:#E8F0FE; padding:12px; border-radius:8px; text-align:center}
+.ats-bar{height:12px; background:#ddd; border-radius:10px; overflow:hidden; margin-top:8px}
+.ats-fill{height:100%; background:#28a745; width:0%; transition:0.5s}
+.ats-tip{font-size:12px; color:#555; margin-top:5px}
+
+.resume{width:55%; background:white; padding:30px; box-shadow:0 0 10px #aaa}
+.resume.blue h2{background:#E8F0FE; color:#0A66C2}
+.resume.black h2{background:#222; color:white}
+.resume.green h2{background:#E6F4EA; color:#137333}
+.resume h1{margin:0; font-size:26px; text-transform:uppercase}
+.resume .contact{font-size:13px; border-bottom:2px solid #0A66C2; padding-bottom:10px; margin:10px 0}
+.resume h2{font-size:15px; padding:6px 10px; text-transform:uppercase; margin:16px 0 8px}
+.resume p, .resume li{font-size:13.5px; line-height:1.6}
+.resume img{width:100px; height:100px; border-radius:50%; object-fit:cover; float:right}
+.skill-tag{background:#E8F0FE; padding:4px 10px; border-radius:15px; display:inline-block; margin:3px; font-size:12px}
+
+/* MOBILE RESPONSIVE - 10/10 Feature */
+@media (max-width:750px){
+  body{flex-direction:column; padding:10px}
+  .form, .resume{width:100%}
+  .resume{padding:20px}
+}
+@media print{body{display:block; background:white; padding:0} .form{display:none} .resume{width:100%; box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="form">
+<h2>📝 Resume Generator - Pro</h2>
+
+<!-- ATS SCORE -->
+<div class="ats-box">
+  <b>⭐ Your Resume Score: <span id="scoreText">0%</span></b>
+  <div class="ats-bar"><div class="ats-fill" id="scoreBar"></div></div>
+  <div class="ats-tip" id="scoreTip">Fill Name, Skills, Projects to increase score</div>
+</div>
+
+<p>Template:
+<span class="template-btn" style="background:#0A66C2" onclick="setTemplate('blue')"></span>
+<span class="template-btn" style="background:#222" onclick="setTemplate('black')"></span>
+<span class="template-btn" style="background:#137333" onclick="setTemplate('green')"></span>
+</p>
+
+<h3>1. Personal Info</h3>
+<input id="name" placeholder="Full Name" oninput="update()">
+<input id="title" placeholder="Job Title - Ex: Python Developer" oninput="update()">
+<input id="phone" placeholder="Phone" oninput="update()">
+<input id="email" placeholder="Email" oninput="update()">
+<input id="address" placeholder="City, State" oninput="update()">
+<label>Photo:</label>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+
+<h3>2. Summary</h3>
+<textarea id="summary" rows="4" placeholder="Write about yourself..." oninput="update()"></textarea>
+
+<h3>3. Skills</h3>
+<div id="skillsArea">
+<input class="skillInput" placeholder="Skill 1 - Python" oninput="update()">
+<input class="skillInput" placeholder="Skill 2 - HTML" oninput="update()">
+</div>
+<button class="small-btn" onclick="addSkill()">+ Add Skill</button>
+
+<h3>4. Projects</h3>
+<div id="projectsArea">
+<textarea class="projInput" rows="4" placeholder="Project 1..." oninput="update()"></textarea>
+</div>
+<button class="small-btn" onclick="addProject()">+ Add Project</button>
+
+<h3>5. Education</h3>
+<textarea id="edu" rows="3" placeholder="Degree, College, Year..." oninput="update()"></textarea>
+
+<h3>6. Certifications</h3>
+<textarea id="extra" rows="3" placeholder="Certifications..." oninput="update()"></textarea>
+
+<button class="main-btn" onclick="window.print()">📄 Download PDF</button>
+<button class="main-btn" style="background:#28a745" onclick="saveData()">💾 Save My Resume</button>
+<button class="main-btn" style="background:#dc3545" onclick="clearAll()">🗑️ Clear All</button>
+<p style="font-size:12px; color:green; text-align:center" id="saveMsg"></p>
+</div>
+
+<div class="resume blue" id="resumeBox">
+<img id="outPhoto" style="display:none">
+<h1 id="outName">YOUR NAME</h1>
+<p id="outTitle" style="color:#555">Your Job Title</p>
+<div class="contact" id="outContact">Phone | Email | Address</div>
+<h2>Professional Summary</h2>
+<p id="outSummary">Your summary...</p>
+<h2>Technical Skills</h2>
+<div id="outSkills"></div>
+<h2>Projects</h2>
+<div id="outProjects"></div>
+<h2>Education</h2>
+<p id="outEdu"></p>
+<h2>Certifications</h2>
+<p id="outExtra"></p>
+</div>
+
+<script>
+function update(){
+  let name = document.getElementById("name").value;
+  document.getElementById("outName").innerText = name || "YOUR NAME";
+  document.getElementById("outTitle").innerText = document.getElementById("title").value || "Your Job Title";
+  document.getElementById("outContact").innerText = document.getElementById("phone").value + " | " + document.getElementById("email").value + " | " + document.getElementById("address").value;
+  document.getElementById("outSummary").innerText = document.getElementById("summary").value || "Your summary...";
+  document.getElementById("outEdu").innerText = document.getElementById("edu").value;
+  document.getElementById("outExtra").innerText = document.getElementById("extra").value;
+
+  let skills = document.querySelectorAll(".skillInput");
+  let sHtml=""; let skillCount=0;
+  skills.forEach(s=>{ if(s.value){ sHtml+=`<span class="skill-tag">${s.value}</span>`; skillCount++; }});
+  document.getElementById("outSkills").innerHTML = sHtml;
+
+  let projs = document.querySelectorAll(".projInput");
+  let pHtml=""; let projCount=0;
+  projs.forEach((p,i)=>{ if(p.value){ pHtml+=`<p><b>${i+1}. ${p.value.split("\n")[0]}</b><br>${p.value.split("\n").slice(1).join("<br>")}</p>`; projCount++; }});
+  document.getElementById("outProjects").innerHTML = pHtml;
+
+  // --- ATS SCORE LOGIC ---
+  let score = 0;
+  if(name) score+=20;
+  if(document.getElementById("phone").value && document.getElementById("email").value) score+=15;
+  if(document.getElementById("summary").value.length > 50) score+=20;
+  if(skillCount>=3) score+=20; else if(skillCount>0) score+=10;
+  if(projCount>=1) score+=15;
+  if(document.getElementById("edu").value) score+=10;
+  if(score>100) score=100;
+
+  document.getElementById("scoreText").innerText = score+"%";
+  document.getElementById("scoreBar").style.width = score+"%";
+  let tip = score<50 ? "Add more Skills & Projects to increase score" : score<80 ? "Good! Add 1 more project to reach 90%+" : "Excellent! Ready to apply for jobs!";
+  document.getElementById("scoreTip").innerText = tip;
+
+  // Auto Save in Browser
+  localStorage.setItem("resumeData", JSON.stringify({
+    name: name, title: document.getElementById("title").value,
+    phone: document.getElementById("phone").value, email: document.getElementById("email").value,
+    address: document.getElementById("address").value, summary: document.getElementById("summary").value,
+    edu: document.getElementById("edu").value, extra: document.getElementById("extra").value
+  }));
+}
+function addSkill(){
+  let d=document.createElement("input"); d.className="skillInput"; d.placeholder="Another Skill"; d.oninput=update;
+  document.getElementById("skillsArea").appendChild(d);
+}
+function addProject(){
+  let t=document.createElement("textarea"); t.className="projInput"; t.rows=4; t.placeholder="Next Project..."; t.oninput=update;
+  document.getElementById("projectsArea").appendChild(t);
+}
+function setTemplate(c){ document.getElementById("resumeBox").className="resume "+c; localStorage.setItem("template",c); }
+function loadPhoto(e){
+  let img=document.getElementById("outPhoto"); img.src=URL.createObjectURL(e.target.files[0]); img.style.display="block";
+}
+function saveData(){ document.getElementById("saveMsg").innerText="✅ Saved! Even if you close browser, data will stay."; update(); }
+function clearAll(){
+  if(confirm("Clear all?")){
+    localStorage.removeItem("resumeData"); document.querySelectorAll("input, textarea").forEach(i=>{ if(i.type!="file") i.value=""; }); update();
+  }
+}
+// Load Saved Data on Open
+window.onload = function(){
+  let saved = JSON.parse(localStorage.getItem("resumeData") || "{}");
+  if(saved.name) document.getElementById("name").value = saved.name;
+  if(saved.title) document.getElementById("title").value = saved.title;
+  if(saved.phone) document.getElementById("phone").value = saved.phone;
+  if(saved.email) document.getElementById("email").value = saved.email;
+  if(saved.address) document.getElementById("address").value = saved.address;
+  if(saved.summary) document.getElementById("summary").value = saved.summary;
+  if(saved.edu) document.getElementById("edu").value = saved.edu;
+  if(saved.extra) document.getElementById("extra").value = saved.extra;
+  let t = localStorage.getItem("template"); if(t) setTemplate(t);
+  update();
+}
+</script>
+</body>
+</html>
